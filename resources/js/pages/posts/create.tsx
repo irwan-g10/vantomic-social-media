@@ -1,3 +1,4 @@
+import { store } from "@/actions/App/Http/Controllers/PostController";
 import InputError from "@/components/input-error";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,7 +29,7 @@ export default function PostCreate({ post }: PostCreateProps) {
                     <CardDescription>Create a new Post</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Form action="/posts" method="POST" className="space-y-4">
+                    <Form action={store()} className="space-y-4">
                         {({ errors }) => (
                             <>
                                 <div className="space-y-1">

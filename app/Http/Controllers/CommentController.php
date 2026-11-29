@@ -30,45 +30,18 @@ class CommentController extends Controller
      */
     public function store(StoreCommentRequest $request)
     {
+        // dd($request->user()->id);
         $validated = $request->validated();
 
         Comment::create([
             ...$validated,
-            'user_id' => User::inRandomOrder()->first()->id
+            'user_id' => $request->user()->id
         ]);
+        // // Comment::create([
+        // //     ...$validated,
+        // //     'user_id' => User::inRandomOrder()->first()->id
+        // // ]);
 
         return redirect()->back();
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Comment $comment)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Comment $comment)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateCommentRequest $request, Comment $comment)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Comment $comment)
-    {
-        //
     }
 }

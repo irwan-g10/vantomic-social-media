@@ -8,6 +8,7 @@ import {
 import AppLayout from "@/layouts/app-layout";
 import { Post } from "@/types";
 import { Link } from "@inertiajs/react";
+import { Heart } from "lucide-react";
 import React from "react";
 
 interface PostsIndexProps {
@@ -37,13 +38,22 @@ export default function PostIndex({ posts }: PostsIndexProps) {
                                         </Link>
                                     </CardTitle>
                                     <CardDescription>
-                                        By {post.user.name}
+                                        By {post.user?.name}
                                     </CardDescription>
                                 </CardHeader>
 
                                 <CardContent>
-                                    {post.body.substring(0, 200)}
-                                    {post.body.length > 200 && "..."}
+                                    <p>
+                                        {post.body.substring(0, 200)}
+                                        {post.body.length > 200 && "..."}
+                                    </p>
+                                    <div className="flex items-center gap-2 text-sm text-gray-500">
+                                        <Heart
+                                            size={16}
+                                            className="text-gray-400"
+                                        />
+                                        <span>{post.likes_count}</span>
+                                    </div>
                                 </CardContent>
                             </Card>
                         ))}
