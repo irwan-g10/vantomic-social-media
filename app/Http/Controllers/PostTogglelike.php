@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Post;
 use Illuminate\Http\Request;
 
-class PostTogglelike extends Controller
+class PostToggleLike extends Controller
 {
     /**
      * Handle the incoming request.
@@ -16,18 +16,25 @@ class PostTogglelike extends Controller
         $userAgent = $request->userAgent();
 
         $existingLike = $post->likes()->where([
-            'ip_address' => $ip,
-            'user_agent' => $userAgent
+            'user_id' => $request->user()?->id,
         ])->first();
+        // $existingLike = $post->likes()->where([
+        //     'ip_address' => $ip,
+        //     'user_agent' => $userAgent
+        // ])->first();
 
         if ($existingLike) {
             $existingLike->delete();
         } else {
             $post->likes()->create([
-                'ip_address' => $ip,
-                'user_agent' => $userAgent
+                'user_id' => $request->user()->id,
 
             ]);
+            // $post->likes()->create([
+            //     'ip_address' => $ip,
+            //     'user_agent' => $userAgent
+
+            // ]);
         }
 
         return back();

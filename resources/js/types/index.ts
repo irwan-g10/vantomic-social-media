@@ -11,6 +11,7 @@ export interface Post {
     comments: Comment[];
     likes?: Like[];
     likes_count?: number;
+    comment0s_count?: number;
 }
 
 export interface Like {
@@ -48,6 +49,13 @@ export interface PostLikesData {
 }
 
 export interface PageProps {
-    user: User | null;
+    auth: {
+        user: User | null;
+        can: {
+            post: {
+                create: boolean;
+            };
+        };
+    };
     [key: string]: any;
 }

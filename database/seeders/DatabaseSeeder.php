@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Comment;
+use App\Models\Like;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -24,6 +25,16 @@ class DatabaseSeeder extends Seeder
             'user_id' => fn() => $users->random()->id,
             'post_id' => fn() => $posts->random()->id
         ]);
+
+        foreach ($users as $user) {
+            $randomPost = $posts->random(rand(5, 10));
+            foreach ($randomPost as $post) {
+                Like::create([
+                    'user_id' => $user->id,
+                    'post_id' => $post->id
+                ]);
+            }
+        }
         // Post::factory(20)->create([
         //     'user_id' => fn() => $users->random()->id
         // ]);
