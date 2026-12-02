@@ -29,7 +29,7 @@ Route::post('/auth/logout', [LoginController::class, 'destroy']);
 Route::post('/posts/{post}/likes/toggle', PostTogglelike::class)->middleware('auth');
 
 Route::get('/posts/create', [PostController::class, 'create'])->middleware('auth');
-Route::get('/posts', [PostController::class, 'index']);
+Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
 Route::get('/posts/{id}', [PostController::class, 'show'])->name('posts.show');
 Route::post('/posts', [PostController::class, 'store'])->middleware('auth');
 

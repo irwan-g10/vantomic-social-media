@@ -86,7 +86,7 @@ class PostController extends Controller
         // Post::create([...$validated, 'user_id' => User::inRandomOrder()->first()->id]);
         //validate
 
-        return redirect('/posts');
+        return redirect('/posts')->with('success', 'Post created successfully.');
     }
     public function update(Post $post, Request $request): RedirectResponse
     {
@@ -103,13 +103,15 @@ class PostController extends Controller
         );
 
 
-        return redirect()->route('posts.show', $post);
+        return redirect()->route('posts.show', $post)->with('success', 'Post updated successfully.');
     }
 
     public function destroy(Post $post): RedirectResponse
     {
         Gate::authorize('delete', $post);
+
         $post->delete();
-        return redirect()->route('posts.show');
+
+        return redirect()->route('posts.index')->with('success', 'Post deleted successfully.');
     }
 }

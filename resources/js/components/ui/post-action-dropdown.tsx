@@ -44,6 +44,7 @@ export default function PostActionDropdown({
                 toast("Post deleted successfully");
             },
         });
+        setAlertOpen(false);
     };
     if (!canUpdate && !canDelete) {
         return null;
